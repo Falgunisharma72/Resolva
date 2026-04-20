@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resolva — System Architecture | EY</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: #0f0620; color: #f0e6ff; padding: 40px; }
+
+  .header { text-align: center; margin-bottom: 40px; }
+  .header h1 { color: #FFE600; font-size: 32px; font-weight: 700; }
+  .header p { color: #b8a9d4; font-size: 16px; margin-top: 6px; }
+  .header .ey-badge { display: inline-block; background: #2d1b4e; padding: 6px 18px; border-radius: 20px; font-size: 12px; color: #FFE600; border: 1px solid rgba(255,230,0,0.2); margin-top: 10px; }
+
+  .diagram { max-width: 1200px; margin: 0 auto; }
+
+  /* ── Layer rows ── */
+  .layer { margin-bottom: 30px; }
+  .layer-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+    color: #FFE600; margin-bottom: 12px; padding-left: 4px;
+  }
+  .layer-row {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  /* ── Boxes ── */
+  .box {
+    background: #1e0f35; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
+    padding: 20px 24px; flex: 1; min-width: 200px; position: relative;
+    transition: all 0.3s ease;
+  }
+  .box:hover { border-color: rgba(255,230,0,0.3); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+  .box .icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .box h3 { font-size: 16px; font-weight: 700; color: #f0e6ff; margin-bottom: 6px; }
+  .box p { font-size: 13px; color: #b8a9d4; line-height: 1.5; }
+  .box .tech { font-size: 11px; color: #8070a0; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .box .tech span { background: #2d1b4e; padding: 2px 8px; border-radius: 10px; margin-right: 4px; font-size: 10px; }
+
+  .box.highlight { border-left: 3px solid #FFE600; }
+  .box.ai { border-left: 3px solid #a78bfa; }
+  .box.data { border-left: 3px solid #2ECC71; }
+  .box.action { border-left: 3px solid #EE5A24; }
+
+  /* ── Arrows ── */
+  .arrow-row {
+    display: flex; justify-content: center; align-items: center; padding: 8px 0;
+    gap: 12px;
+  }
+  .arrow-down {
+    width: 2px; height: 24px; background: linear-gradient(to bottom, #FFE600, #a78bfa);
+    margin: 0 auto; position: relative;
+  }
+  .arrow-down::after {
+    content: ''; position: absolute; bottom: -6px; left: -4px;
+    border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-top: 6px solid #a78bfa;
+  }
+  .arrow-label {
+    font-size: 10px; color: #8070a0; text-align: center; margin: 4px 0;
+  }
+
+  /* ── Full width boxes ── */
+  .full-width { flex: 1 1 100%; }
+
+  /* ── Footer ── */
+  .footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer p { color: #8070a0; font-size: 11px; }
+
+  /* ── Legend ── */
+  .legend { display: flex; gap: 24px; justify-content: center; margin: 30px 0; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #b8a9d4; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Resolva — System Architecture</h1>
+  <p>AI-Powered Dispute & Deductions Management Assistant</p>
+  <div class="ey-badge">EY Finance Operations — Technical Architecture</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background: #FFE600;"></div> Presentation Layer</div>
+  <div class="legend-item"><div class="legend-dot" style="background: #a78bfa;"></div> AI / Intelligence Layer</div>
+  <div class="legend-item"><div class="legend-dot" style="background: #2ECC71;"></div> Data Layer</div>
+  <div class="legend-item"><div class="legend-dot" style="background: #EE5A24;"></div> Action / Integration Layer</div>
+</div>
+
+<div class="diagram">
+
+  <!-- Layer 1: Presentation -->
+  <div class="layer">
+    <div class="layer-label">Presentation Layer — Streamlit Multi-Page App</div>
+    <div class="layer-row">
+      <div class="box highlight">
+        <span class="icon">🏠</span>
+        <h3>Home / Login</h3>
+        <p>Role-based auth (Analyst / Manager). EY-branded login. Quick stats + deadline alerts with AI-recommended actions.</p>
+        <div class="tech"><span>app.py</span> <span>config.py</span> <span>shared_sidebar.py</span></div>
+      </div>
+      <div class="box highlight">
+        <span class="icon">📊</span>
+        <h3>Dashboard</h3>
+        <p>Aging donut, type distribution, trade vs non-trade, validity predictions, win rate by type, recovery forecast. Manager: team analytics.</p>
+        <div class="tech"><span>pages/1_Dashboard.py</span> <span>Plotly</span> <span>charts/</span></div>
+      </div>
+      <div class="box highlight">
+        <span class="icon">🤖</span>
+        <h3>Resolva Assistant</h3>
+        <p>Natural language AI chat. Priority ranking, DDO analysis, backup status, write-off recs, deadline alerts. Proactive alerts.</p>
+        <div class="tech"><span>pages/2_Assistant.py</span> <span>assistant/chat_engine.py</span></div>
+      </div>
+      <div class="box highlight">
+        <span class="icon">📄</span>
+        <h3>Deductions</h3>
+        <p>Filterable list grouped by customer. Each deduction shows AI evidence breakdown + action buttons (Deny / Approve / Write-off / Note).</p>
+        <div class="tech"><span>pages/3_Deductions.py</span></div>
+      </div>
+      <div class="box highlight">
+        <span class="icon">📋</span>
+        <h3>Action Log</h3>
+        <p>Full audit trail: denials sent, approvals, write-off requests (manager approve/reject), research notes. Tabbed view.</p>
+        <div class="tech"><span>pages/4_Actions.py</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down" style="margin: 0 auto;"></div>
+  <div class="arrow-label">User actions flow down → AI processes → returns results + evidence</div>
+
+  <!-- Layer 2: AI / Intelligence -->
+  <div class="layer">
+    <div class="layer-label">AI / Intelligence Layer — Multi-Factor Validity Engine</div>
+    <div class="layer-row">
+      <div class="box ai">
+        <span class="icon">🧠</span>
+        <h3>Validity Scoring Engine</h3>
+        <p>7-factor scoring model that checks real data points to predict if a deduction is valid or invalid. Returns score (0-100%) + evidence trail per factor.</p>
+        <div class="tech"><span>_compute_validity()</span> <span>mock_data.py</span></div>
+      </div>
+      <div class="box ai">
+        <span class="icon">📊</span>
+        <h3>Priority Scoring</h3>
+        <p>Ranks deductions by: aging (25-100pts) + deadline proximity (30pts) + invalid prediction (15pts) + value (20pts) + customer risk (25pts).</p>
+        <div class="tech"><span>data_service.py</span> <span>get_priority_deductions()</span></div>
+      </div>
+      <div class="box ai">
+        <span class="icon">💬</span>
+        <h3>Chat Engine (NLP)</h3>
+        <p>Keyword-intent matching + data service queries. Handles: priority lists, DDO, win rates, customer lookups, backup status, write-off recs.</p>
+        <div class="tech"><span>assistant/chat_engine.py</span> <span>assistant/prompts.py</span></div>
+      </div>
+      <div class="box ai">
+        <span class="icon">📈</span>
+        <h3>Recovery Forecasting</h3>
+        <p>Predicts recovery amounts over 6 weeks using validity predictions + aging bucket probabilities. 3 scenarios: optimistic / expected / conservative.</p>
+        <div class="tech"><span>get_recovery_forecast()</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down" style="margin: 0 auto;"></div>
+  <div class="arrow-label">AI reads from data layer ↓ — actions write to persistence ↓</div>
+
+  <!-- Layer 3: AI Validity Factors -->
+  <div class="layer">
+    <div class="layer-label">Validity Scoring — 7 Evidence Factors</div>
+    <div class="layer-row">
+      <div class="box data" style="min-width: 150px; flex: 1;">
+        <h3>🚚 Delivery Check</h3>
+        <p>POD confirms full delivery? Weight: 20%</p>
+      </div>
+      <div class="box data" style="min-width: 150px; flex: 1;">
+        <h3>💲 Price Match</h3>
+        <p>Invoice matches PO/contract? Weight: 18%</p>
+      </div>
+      <div class="box data" style="min-width: 150px; flex: 1;">
+        <h3>📋 Promo Check</h3>
+        <p>Exists in TPM system? Weight: 20%</p>
+      </div>
+      <div class="box data" style="min-width: 150px; flex: 1;">
+        <h3>⏰ Discount Window</h3>
+        <p>Payment within period? Weight: 22%</p>
+      </div>
+      <div class="box data" style="min-width: 150px; flex: 1;">
+        <h3>👤 Customer History</h3>
+        <p>Past invalid claim %? Weight: 12%</p>
+      </div>
+      <div class="box data" style="min-width: 150px; flex: 1;">
+        <h3>🔢 Amount Pattern</h3>
+        <p>Matches invoice line? Weight: 8%</p>
+      </div>
+      <div class="box data" style="min-width: 150px; flex: 1;">
+        <h3>📦 Compliance</h3>
+        <p>OTIF tracking data? Weight: 15%</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down" style="margin: 0 auto;"></div>
+
+  <!-- Layer 4: Data -->
+  <div class="layer">
+    <div class="layer-label">Data Layer — Mock Data Service (Production: ERP + BigQuery)</div>
+    <div class="layer-row">
+      <div class="box data">
+        <span class="icon">🗃️</span>
+        <h3>DataService</h3>
+        <p>Unified API for all data queries. Supports filtering by analyst, customer, status, type, aging. Computes aging buckets, priority scores, summaries.</p>
+        <div class="tech"><span>data/data_service.py</span> <span>DataService class</span></div>
+      </div>
+      <div class="box data">
+        <span class="icon">📦</span>
+        <h3>Mock Data Generator</h3>
+        <p>25 Indian companies, 103 deductions, 11 types, 200 resolution history records. Realistic amounts by industry, aging by risk level.</p>
+        <div class="tech"><span>data/mock_data.py</span> <span>Pandas DataFrames</span></div>
+      </div>
+      <div class="box data">
+        <span class="icon">💾</span>
+        <h3>Persistence</h3>
+        <p>JSON file storage for: action logs, write-off requests, manager remarks, email counters. Survives app restart.</p>
+        <div class="tech"><span>persistence.py</span> <span>data/*.json</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down" style="margin: 0 auto;"></div>
+
+  <!-- Layer 5: Actions / Integrations -->
+  <div class="layer">
+    <div class="layer-label">Action & Integration Layer — External Systems</div>
+    <div class="layer-row">
+      <div class="box action">
+        <span class="icon">📧</span>
+        <h3>Denial Email (SMTP)</h3>
+        <p>Sends EY-branded denial correspondence via Gmail SMTP. Includes deduction details, reason code, and references to supporting documents.</p>
+        <div class="tech"><span>actions/email_sender.py</span> <span>Gmail SMTP SSL</span></div>
+      </div>
+      <div class="box action">
+        <span class="icon">🏢</span>
+        <h3>ERP Integration (Planned)</h3>
+        <p>Production: SAP/Oracle connector for credit memo posting, deduction status sync, reason code mapping. Currently: mock data.</p>
+        <div class="tech"><span>Future: SAP RFC</span> <span>REST APIs</span></div>
+      </div>
+      <div class="box action">
+        <span class="icon">🌐</span>
+        <h3>Portal Automation (Planned)</h3>
+        <p>Production: Auto-login to 500+ retailer/carrier portals to download claim copies, PODs, debit memos. Currently: simulated backup status.</p>
+        <div class="tech"><span>Future: Selenium/RPA</span> <span>Portal APIs</span></div>
+      </div>
+      <div class="box action">
+        <span class="icon">☁️</span>
+        <h3>Cloud / BigQuery (Planned)</h3>
+        <p>Production: GCP BigQuery for deduction data, Vertex AI for ML validity model trained on historical resolution data.</p>
+        <div class="tech"><span>Future: BigQuery</span> <span>Vertex AI</span> <span>GCS</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Tech Stack Summary -->
+<div style="max-width: 1200px; margin: 40px auto 0; background: #1e0f35; border-radius: 12px; padding: 24px 30px; border: 1px solid rgba(255,230,0,0.1);">
+  <div style="font-size: 14px; color: #FFE600; font-weight: 700; margin-bottom: 12px;">Tech Stack</div>
+  <div style="display: flex; gap: 40px; flex-wrap: wrap; font-size: 13px; color: #b8a9d4;">
+    <div><strong style="color: #f0e6ff;">Frontend:</strong> Streamlit (Python)</div>
+    <div><strong style="color: #f0e6ff;">Charts:</strong> Plotly</div>
+    <div><strong style="color: #f0e6ff;">Data:</strong> Pandas + JSON persistence</div>
+    <div><strong style="color: #f0e6ff;">AI:</strong> Rule-based validity engine (7 factors)</div>
+    <div><strong style="color: #f0e6ff;">Email:</strong> Gmail SMTP (smtplib)</div>
+    <div><strong style="color: #f0e6ff;">Hosting:</strong> Streamlit server (port 8501)</div>
+    <div><strong style="color: #f0e6ff;">Production Path:</strong> GCP (BigQuery + Vertex AI + Cloud Run)</div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>EY Finance Operations — Resolva Dispute Management — Architecture v1.0</p>
+</div>
+
+</body>
+</html>

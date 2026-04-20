@@ -1,0 +1,13 @@
+[
+  {
+    "type": "denial",
+    "deduction_id": "DED-2026-0053",
+    "customer": "Metro Infrastructure Corp",
+    "amount": 475066.36,
+    "detail": "Denial sent to faaalguniii10@gmail.com | Pricing Discrepancy | success",
+    "timestamp": "2026-04-13T10:57:18.635652",
+    "deduction_type": "Pricing Discrepancy",
+    "email": "faaalguniii10@gmail.com",
+    "result": "success"
+  }
+]
